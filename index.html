@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Secure Scientific Calculator</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'; base-uri 'none'; form-action 'none'">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="calculator" aria-label="Scientific calculator">
+    <section class="display">
+      <div class="mode">
+        <label>
+          <input type="checkbox" id="degToggle" aria-label="Angle mode toggle">
+          Degrees
+        </label>
+      </div>
+      <input id="expr" class="expr" type="text" inputmode="decimal" autocomplete="off"
+             placeholder="Enter expression, e.g. sin(pi/2) + sqrt(9)"
+             aria-label="Calculator expression">
+      <div id="result" class="result" aria-live="polite"></div>
+      <div id="error" class="error" aria-live="polite"></div>
+    </section>
+
+    <section class="keys" aria-label="Calculator keys">
+      <div class="row">
+        <button data-key="(">(</button>
+        <button data-key=")">)</button>
+        <button data-key="pi">π</button>
+        <button data-key="e">e</button>
+        <button data-action="clear">AC</button>
+        <button data-action="backspace">⌫</button>
+      </div>
+      <div class="row">
+        <button data-key="sin">sin</button>
+        <button data-key="cos">cos</button>
+        <button data-key="tan">tan</button>
+        <button data-key="asin">asin</button>
+        <button data-key="acos">acos</button>
+        <button data-key="atan">atan</button>
+      </div>
+      <div class="row">
+        <button data-key="ln">ln</button>
+        <button data-key="log">log</button>
+        <button data-key="sqrt">√</button>
+        <button data-key="^">^</button>
+        <button data-key="/">÷</button>
+        <button data-key="*">×</button>
+      </div>
+      <div class="row">
+        <button data-key="7">7</button>
+        <button data-key="8">8</button>
+        <button data-key="9">9</button>
+        <button data-key="-">−</button>
+        <button data-key="+">+</button>
+        <button data-action="evaluate">=</button>
+      </div>
+      <div class="row">
+        <button data-key="4">4</button>
+        <button data-key="5">5</button>
+        <button data-key="6">6</button>
+        <button data-key=".">.</button>
+        <button data-key=",">,</button>
+        <button data-action="help">?</button>
+      </div>
+      <div class="row">
+        <button data-key="1">1</button>
+        <button data-key="2">2</button>
+        <button data-key="3">3</button>
+        <button data-key="0">0</button>
+        <button data-action="ans">ANS</button>
+        <button data-action="copy">COPY</button>
+      </div>
+    </section>
+
+    <section id="helpText" class="help" hidden>
+      <p><strong>Supported:</strong> +, -, *, /, ^, parentheses, functions sin cos tan asin acos atan ln log sqrt, constants pi e.</p>
+      <p><strong>Angles:</strong> Toggle Degrees for trig input/output in degrees; otherwise radians.</p>
+      <p><strong>Examples:</strong> sin(pi/2), sqrt(9)+3^2, log(100), ln(e^2), atan(1).</p>
+    </section>
+  </main>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
